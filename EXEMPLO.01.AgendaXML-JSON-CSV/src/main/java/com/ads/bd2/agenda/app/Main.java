@@ -78,8 +78,7 @@ public class Main {
         for (Lembrete lembrete : usuario.getLembretes()) {
             Document lembreteDoc = new Document("dataCriacao", lembrete.getDataCriacao())
                     .append("titulo", lembrete.getTitulo())
-                    .append("texto", lembrete.getTexto())
-                    .append("posicaoEntreLembretes", lembrete.getPosicaoEntreLembretes());
+                    .append("texto", lembrete.getTexto());
             lembretes.add(lembreteDoc);
         }
 
