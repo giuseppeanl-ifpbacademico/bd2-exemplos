@@ -96,13 +96,7 @@ public class Main {
             dao.findAll().forEach(Main::imprimirCliente);
 
             System.out.println("\nPedidos com status PROCESSANDO:");
-            pedidoDao.find(null, "PROCESSANDO").forEach(pedido -> System.out.printf(
-                    "ID: %s | Cliente: %s | Data: %s | Total: %s | Status: %s%n",
-                    pedido.getId(),
-                    pedido.getIdCliente(),
-                    pedido.getDataPedido(),
-                    pedido.getValorTotal(),
-                    pedido.getStatus()));
+            pedidoDao.find(null, "PROCESSANDO").forEach(Main::imprimirPedido);
 
             Long pedidosRemovidos = pedidoDao.deleteMany(cliente.getId());
             System.out.println(pedidosRemovidos == null
@@ -126,5 +120,15 @@ public class Main {
                 cliente.getEmail(),
                 cliente.getTelefone(),
                 cliente.getDataCadastro());
+    }
+
+    private static void imprimirPedido(Pedido pedido) {
+        System.out.printf(
+                "ID: %s | Cliente: %s | Data: %s | Total: %s | Status: %s%n",
+                pedido.getId(),
+                pedido.getIdCliente(),
+                pedido.getDataPedido(),
+                pedido.getValorTotal(),
+                pedido.getStatus());
     }
 }
