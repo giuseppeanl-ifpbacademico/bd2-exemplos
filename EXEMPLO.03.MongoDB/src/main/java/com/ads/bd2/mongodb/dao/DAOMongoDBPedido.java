@@ -32,7 +32,7 @@ public class DAOMongoDBPedido {
     public DAOMongoDBPedido() {
         MongoDatabase database = MongoUtils.getClient().getDatabase(MongoUtils.DATABASE_NAME);
         pedidos = database.getCollection("pedidos", Pedido.class);
-        pedidos.createIndex(Indexes.ascending("idCliente", "status"));
+        pedidos.createIndex(Indexes.ascending("idCliente", "status", "dataPedido"));
         pedidos.createIndex(Indexes.ascending("status"));
     }
 
