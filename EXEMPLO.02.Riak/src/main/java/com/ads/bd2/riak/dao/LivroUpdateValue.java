@@ -1,6 +1,6 @@
-package com.ads.bd2.riak.old.updatevalues;
+package com.ads.bd2.riak.dao;
 
-import com.ads.bd2.riak.old.Livro;
+import com.ads.bd2.riak.modelo.Livro;
 import com.basho.riak.client.api.commands.kv.UpdateValue;
 
 

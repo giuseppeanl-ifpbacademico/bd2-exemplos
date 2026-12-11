@@ -1,4 +1,4 @@
-package com.ads.bd2.riak.old;
+package com.ads.bd2.riak.modelo;
 
 import java.util.Date;
 

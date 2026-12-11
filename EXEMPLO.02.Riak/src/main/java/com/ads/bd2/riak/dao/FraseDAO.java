@@ -154,7 +154,6 @@ public class FraseDAO {
         ListKeys listKeysOp = new ListKeys.Builder(BUCKET_NAMESPACE).build();
 
         try {
-            List<String> frases = new ArrayList<>();
             client.execute(listKeysOp).forEach(location -> {
                 delete(location.getKeyAsString());
             });

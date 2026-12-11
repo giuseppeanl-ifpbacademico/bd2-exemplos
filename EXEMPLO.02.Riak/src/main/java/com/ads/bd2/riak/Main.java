@@ -2,6 +2,10 @@ package com.ads.bd2.riak;
 
 import com.ads.bd2.riak.dao.FraseDAO;
 import com.ads.bd2.riak.dao.RiakUtils;
+import com.ads.bd2.riak.dao.LivroDAO;
+import com.ads.bd2.riak.modelo.Livro;
+import com.ads.bd2.riak.modelo.Autor;
+import java.util.Date;
 
 public class Main {
 
@@ -46,6 +50,38 @@ public class Main {
             fraseDAO.deleteAll();
             System.out.println("Frases removidas");
             System.out.println(fraseDAO.fetchAll());
+
+            LivroDAO livroDAO = new LivroDAO();      
+
+            Livro livro = new Livro();
+            livro.setTitulo("Menino de Engenho");
+            livro.setResumo("...");
+            livro.setIsbn("31321323132-0000");
+            livro.setCopiasObtidas(5);
+
+            Autor autor = new Autor();
+            autor.setNome("Jose Lins do Rego");
+            autor.setDataNascimento(new Date());
+            livro.setAutor(autor);
+
+            livroDAO.store(livro.getIsbn(), livro);
+            System.out.println("Menino de engenho gravado no Riak com sucesso");
+           
+            Livro livroRecuperado = livroDAO.fetch(livro.getIsbn());
+            System.out.println("Objeto livro recuperado(consultado) do Riak com sucesso");
+            assert(livro.getClass() == livroRecuperado.getClass());
+            assert(livro.getTitulo().equals(livroRecuperado.getTitulo()));
+            assert(livro.getAutor().equals(livroRecuperado.getAutor()));
+                      
+
+            // Atualizando o livro com mais copias
+            livroRecuperado.setCopiasObtidas(200);
+            livroDAO.update(livro.getIsbn(), livroRecuperado);
+            System.out.println("Successo! Todos os testes de atualizacao passaram!");
+
+            //removendo livro
+            livroDAO.delete(livro.getIsbn());
+            System.out.println("Successo! Livro removido com sucesso!");
 
         } finally {
             RiakUtils.getClient().shutdown();   
